@@ -1,0 +1,244 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: normal;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevent scrollbars */
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    grid-template-rows: minmax(100px, auto) repeat(6, 80px); /* Adjusted for scientific buttons */
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    gap: 10px;
+}
+
+.calculator-grid > button {
+    cursor: pointer;
+    font-size: 1.5rem;
+    border: none;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.calculator-grid > button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.calculator-grid > button:active {
+    transform: scale(0.95);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+.output {
+    grid-column: 1 / -1;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 15px;
+    word-wrap: break-word;
+    word-break: all;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.output .previous-operand {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+}
+
+.output .current-operand {
+    color: #fff;
+    font-size: 2.5rem;
+}
+
+/* Specific button styling */
+button[data-operation] {
+    background-color: #ff9500;
+}
+
+button[data-operation]:hover {
+    background-color: #e08500;
+}
+
+button[data-equals] {
+    background-color: #4CAF50;
+}
+
+button[data-equals]:hover {
+    background-color: #45a049;
+}
+
+button[data-all-clear],
+button[data-delete] {
+    background-color: #d32f2f;
+}
+
+button[data-all-clear]:hover,
+button[data-delete]:hover {
+    background-color: #b71c1c;
+}
+
+button[data-function],
+button[data-toggle-scientific] {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+button[data-function]:hover,
+button[data-toggle-scientific]:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Scientific mode buttons */
+.scientific-btn {
+    display: none;
+}
+
+.scientific-btn.visible {
+    display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator-grid {
+        grid-template-columns: repeat(4, 70px);
+        grid-template-rows: minmax(90px, auto) repeat(6, 70px);
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .calculator-grid > button {
+        font-size: 1.3rem;
+    }
+
+    .output .current-operand {
+        font-size: 2rem;
+    }
+}
+
+/* Dark/Light Theme Toggle (Optional - Placeholder for future implementation) */
+body.light-theme {
+    background: linear-gradient(to right, #89f7fe, #66a6ff);
+}
+
+body.light-theme .calculator-grid {
+    background-color: #f0f0f0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .calculator-grid > button {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #333;
+}
+
+body.light-theme .calculator-grid > button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .output {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+body.light-theme .output .previous-operand {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+body.light-theme .output .current-operand {
+    color: #000;
+}
+
+body.light-theme button[data-operation] {
+    background-color: #FFB74D;
+}
+
+body.light-theme button[data-operation]:hover {
+    background-color: #FFCC80;
+}
+
+body.light-theme button[data-equals] {
+    background-color: #81C784;
+}
+
+body.light-theme button[data-equals]:hover {
+    background-color: #A5D6A7;
+}
+
+body.light-theme button[data-all-clear],
+body.light-theme button[data-delete] {
+    background-color: #EF9A9A;
+}
+
+body.light-theme button[data-all-clear]:hover,
+body.light-theme button[data-delete]:hover {
+    background-color: #FFCDD2;
+}
+
+body.light-theme button[data-function],
+body.light-theme button[data-toggle-scientific] {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme button[data-function]:hover,
+body.light-theme button[data-toggle-scientific]:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+.calculator-grid > button.clicked {
+    animation: click-ripple 0.3s ease-out;
+}
+
+@keyframes click-ripple {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+
+
+
+.emoji-feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.emoji-feedback.show {
+    opacity: 1;
+}
+
+

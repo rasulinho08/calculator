@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-grid">
+        <div class="output">
+            <div data-previous-operand class="previous-operand"></div>
+            <div data-current-operand class="current-operand"></div>
+        </div>
+        <button data-all-clear class="span-two">AC</button>
+        <button data-delete>DEL</button>
+        <button data-operation>÷</button>
+        <button data-number>1</button>
+        <button data-number>2</button>
+        <button data-number>3</button>
+        <button data-operation>*</button>
+        <button data-number>4</button>
+        <button data-number>5</button>
+        <button data-number>6</button>
+        <button data-operation>+</button>
+        <button data-number>7</button>
+        <button data-number>8</button>
+        <button data-number>9</button>
+        <button data-operation>-</button>
+        <button data-number>.</button>
+        <button data-number>0</button>
+        <button data-equals class="span-two">=</button>
+
+        <!-- Advanced Functions -->
+        <button data-function="sqrt">√</button>
+        <button data-function="power">xʸ</button>
+        <button data-function="percentage">%</button>
+        <button data-function="toggle-sign">+/-</button>
+
+        <!-- Scientific Mode Toggle -->
+        <button data-toggle-scientific>Sci</button>
+
+        <!-- Scientific Functions (initially hidden) -->
+        <button data-function="sin" class="scientific-btn hidden">sin</button>
+        <button data-function="cos" class="scientific-btn hidden">cos</button>
+        <button data-function="tan" class="scientific-btn hidden">tan</button>
+        <button data-function="log10" class="scientific-btn hidden">log</button>
+        <button data-function="ln" class="scientific-btn hidden">ln</button>
+        <button data-function="factorial" class="scientific-btn hidden">x!</button>
+
+        <!-- Theme Toggle -->
+        <button data-theme-toggle>☀️/🌙</button>
+    </div>
+    <div id="emoji-feedback" class="emoji-feedback"></div>
+    <audio id="button-click-sound" src="./click.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
+
